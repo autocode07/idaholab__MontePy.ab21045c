@@ -301,7 +301,6 @@ class HalfSpace:
         """
         Updates the information about the operator in the syntax tree.
         """
-        operator_node = self.node.nodes["operator"]
         operator_node._nodes = [
             n.replace("#", " ").replace(":", " ")
             for n in operator_node.nodes
@@ -319,6 +318,7 @@ class HalfSpace:
                 total_len += len(node)
             index = midpoint - total_len
             operator_node._nodes[i] = node[:index] + ":" + node[index + 1 :]
+        operator_node = self.node.nodes["operator"]
 
     def __iand__(self, other):
         if not isinstance(other, HalfSpace):
