@@ -201,7 +201,7 @@ class SyntaxNode(SyntaxNodeBase):
         tail[1]._delete_trailing_comment()
 
 
-class GeometryTree(SyntaxNodeBase):
+class GeometryTree():
     """
     A syntax tree that is a binary tree for representing CSG geometry logic.
 
