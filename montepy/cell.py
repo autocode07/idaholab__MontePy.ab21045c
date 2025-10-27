@@ -80,8 +80,6 @@ class Cell(Numbered_MCNP_Object):
         self._complements = Cells()
         self._number = self._generate_default_node(int, -1)
         super().__init__(input, self._parser)
-        if not input:
-            self._generate_default_tree()
         self._old_number = copy.deepcopy(self._tree["cell_num"])
         self._number = self._tree["cell_num"]
         mat_tree = self._tree["material"]
