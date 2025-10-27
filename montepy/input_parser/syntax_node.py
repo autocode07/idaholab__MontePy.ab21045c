@@ -855,8 +855,6 @@ class ValueNode(SyntaxNodeBase):
 
         :rtype: int, float
         """
-        if self._type in {int, float} and self.is_negative:
-            return -self.value
         return self.value
 
     @property
