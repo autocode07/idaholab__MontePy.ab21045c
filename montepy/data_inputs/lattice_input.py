@@ -9,7 +9,7 @@ from montepy.mcnp_object import MCNP_Object
 from montepy.utilities import *
 
 
-class LatticeInput(CellModifierInput):
+class LatticeInput():
     """
     Object to handle the inputs from ``LAT``.
 
