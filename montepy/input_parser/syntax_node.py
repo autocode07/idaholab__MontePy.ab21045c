@@ -234,11 +234,16 @@ class GeometryTree(SyntaxNodeBase):
     def __repr__(self):
         return str(self)
 
-    def format(self):
-        ret = ""
-        for node in self.nodes.values():
-            ret += node.format()
-        return ret
+    def get_trailing_comment(self):
+        """
+        Get the trailing comments if any.
+
+        :returns: The trailing comments of this tree.
+        :rtype: list
+        """
+        if self.padding is None:
+            return None
+        return self.padding.get_trailing_comment()
 
     @property
     def comments(self):
@@ -550,10 +555,8 @@ class CommentNode(SyntaxNodeBase):
         return "\n".join([node["data"].value for node in self.nodes])
 
     def format(self):
-        ret = ""
-        for node in self.nodes:
-            ret += node.format()
-        return ret
+        """TODO: Implement this function"""
+        pass
 
     @property
     def comments(self):
