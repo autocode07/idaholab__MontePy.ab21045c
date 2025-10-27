@@ -1349,10 +1349,10 @@ class ListNode(SyntaxNodeBase):
         for i, node in enumerate(self.nodes):
             # adds extra padding
             if (
-                isinstance(node, ValueNode)
-                and node.padding is None
+                not isinstance(self.nodes[i + 1], PaddingNode)
                 and i < length - 1
-                and not isinstance(self.nodes[i + 1], PaddingNode)
+                and isinstance(node, ValueNode)
+                and node.padding is None
             ):
                 node.padding = PaddingNode(" ")
             if isinstance(last_node, ShortcutNode) and isinstance(node, ShortcutNode):
