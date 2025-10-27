@@ -21,17 +21,22 @@ class _ClassifierInput(Input):
         """
         Returns one token after all starting comments and spaces.
         """
-        last_in_comment = True
-        for token in super().tokenize():
-            if token is None:
-                break
-            if last_in_comment:
-                if token.type not in {"COMMENT", "SPACE"}:
-                    last_in_comment = False
-            else:
-                if token.type == "SPACE":
-                    break
-            yield token
+        # Get all tokens from parent tokenization
+        tokens = super().tokenize()
+    
+        # Find the first non-comment, non-whitespace token
+        for token in tokens:
+            # Skip whitespace tokens
+            if hasattr(token, 'type') and token.type in ['WHITESPACE', 'NEWLINE']:
+                continue
+            # Skip comment tokens (MCNP comments typically start with 'c' or 'C')
+            if hasattr(token, 'type') and token.type == 'COMMENT':
+                continue
+            # Return the first meaningful token
+            return [token]
+    
+        # If no meaningful tokens found, return empty list
+        return []
 
 
 class DataInputAbstract(MCNP_Object):
