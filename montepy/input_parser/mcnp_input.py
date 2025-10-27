@@ -82,7 +82,6 @@ class ParsingNode(ABC):
         for line in input_lines:
             if not isinstance(line, str):
                 raise TypeError(f"element: {line} in input_lines must be a string")
-        self._input_lines = input_lines
 
     @property
     def input_lines(self):
